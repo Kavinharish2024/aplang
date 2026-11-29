@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Allusion Study Guide</title><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
+<style>
+:root{--bg:#faf8f3;--card:#fff;--tx:#25212b;--mu:#6b6475;--ac:#6d28d9;--ok:#16a34a;--no:#dc2626;--bd:#e5dfd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16131b;--card:#221e2b;--tx:#f0ebf7;--mu:#a49cb1;--ac:#a78bfa;--bd:#393246;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16131b;--card:#221e2b;--tx:#f0ebf7;--mu:#a49cb1;--ac:#a78bfa;--bd:#393246;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{margin:0 0 4px;font-size:24px}.sub{color:var(--mu);font:14px system-ui,sans-serif}
+button,input,textarea{font:15px system-ui,sans-serif;color:var(--tx)}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:10px 14px}
+.pri,nav .on,.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav{display:flex;gap:8px;margin:12px 0}nav button{flex:1;font-weight:600}
+.chip{border-radius:99px;padding:6px 12px;margin:0 6px 6px 0}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0 2px}.bar i{display:block;height:100%;background:var(--ok)}
+.item{display:flex;justify-content:space-between;width:100%;text-align:left;margin:5px 0}.item b{font-weight:600}.ok{color:var(--ok)}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.al{border-left:3px solid var(--ac);padding-left:12px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}.opt.good{background:var(--ok);color:#fff}.opt.bad{background:var(--no);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+textarea{width:100%;box-sizing:border-box;height:160px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+.in{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);margin:6px 0}
+.hd{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:6px}.hd h1{color:#fff}.box{box-shadow:0 4px 14px rgba(0,0,0,.07)}button{transition:transform .1s}button:active{transform:scale(.97)}.bdg{display:inline-block;background:var(--bd);border-radius:99px;padding:2px 12px;font:13px system-ui,sans-serif}.item{padding:12px 14px;border-radius:14px}
+</style></head><body><main>
+<div class="hd"><h1>📜 Allusion Study Guide</h1><div class="sub" style="color:#fff;opacity:.9">Read the story, learn what it means, then quiz yourself. 💪</div><div class="sub" id="wh" style="color:#fff;margin-top:6px"></div></div>
+<div class="bar"><i id="pb" style="width:0"></i></div><div class="sub" id="pt"></div>
+<nav id="nv" style="display:none"><button id="t0" onclick="go(0)">📚 Read</button><button id="t1" onclick="go(1)">🃏 Cards</button><button id="t2" onclick="go(2)">⚡ Quiz</button></nav>
+<div id="app"></div></main>
+<script>
+const $=i=>document.getElementById(i),sh=a=>[...a].sort(()=>Math.random()-.5);
+let Df=new Set,dq=[],E=[],Lr=new Set,raw="",sec="All",q="",fin=null,cur=null,deck=[],fl=false;
+let U="";const K=()=>"al:"+U;try{raw=localStorage.getItem("ag")||"";U=localStorage.getItem("au")||"";Lr=new Set(JSON.parse(localStorage.getItem(K())||"[]"))}catch(e){}
+const sv=()=>{try{localStorage.setItem(K(),JSON.stringify([...Lr]));localStorage.setItem("ad:"+U,JSON.stringify([...Df]))}catch(e){}};
+const EM=[["adam|eden","🍎"],["cain|abel","⚔️"],["noah","🚢"],["babel","🗼"],["abraham","⭐"],["lot","🧂"],["isaac","💧"],["jacob","🪜"],["rachel","💍"],["arimathea","🪦"],["joseph","🧥"],["moses","🔥"],["joshua","🎺"],["samson","💪"],["ruth","🌾"],["saul","💡"],["david","🪨"],["solomon","👑"],["ahab","👸"],["elijah","🔥"],["job","😢"],["jonah","🐋"],["isaiah|jeremiah","📜"],["daniel","🦁"],["john the","💦"],["nativity","🌟"],["marriage","🍷"],["beatitudes","⛰️"],["walking","🌊"],["miracle","✨"],["mary","🕊️"],["prodigal","🐷"],["feeding","🍞"],["whited","⚰️"],["parable","💰"],["good sam","🤝"],["judas","🪙"],["last supper","🍷"],["gethsemane","🌿"],["pilate","🙌"],["barabbas","⛓️"],["calvary","✝️"],["emmaus","🚶"],["doubting","🤨"],["peter","🗝️"],["pentecost","🔥"],["stephen","🪨"],["acheron|styx|lethe","🌊"],["charon|hades","💀"],["elysian","🌸"],["achilles","🛡️"],["actaeon","🦌"],["amazon|artemis|atalanta|orion","🏹"],["aphrodite|eros|psyche|dido","💘"],["apollo|delphi|parnassus|muses","🎶"],["arachne","🕷️"],["ares","⚔️"],["argonaut|jason|medea","⛵"],["argus|cyclops","👁️"],["ariadne|minotaur|minos|theseus|daedalus","🌀"],["atlantis","🏝️"],["atlas","🌍"],["atropos","✂️"],["aurora","🌅"],["bellerophon|pegasus|chimaera","🐴"],["callisto","🐻"],["calypso|circe|odysseus|penelope|telemachus|nausicaa|mentor","🏺"],["cassandra","🔮"],["centaur","🐎"],["cerberus","🐕"],["charybdis|scylla|poseidon|triton","🔱"],["dana|zeus|leda|europa","⚡"],["daphne","🌿"],["demeter|persephone","🌱"],["dionysus","🍇"],["echo|narcissus","🪞"],["furies|nemesis","🔥"],["galatea|pygmalion","🗿"],["gorgon|medusa|perseus","🐍"],["graces","✨"],["harpies","🦅"],["hecate","🌙"],["hector|priam|hecuba|helen|paris","🐎"],["hephaestus","🔨"],["hercules|hydra","💪"],["hermes|iris","🪽"],["hestia","🏠"],["hyacinth","🌺"],["icarus","☀️"],["janus","🚪"],["morpheus","😴"],["midas","🪙"],["olympus","🏔️"],["orpheus|eurydice","🎵"],["pandora","📦"],["pan","🐐"],["athena","🦉"],["prometheus","🔥"],["proteus","🌊"],["sirens","🧜"],["sisyphus","🪨"],["sphinx","🦁"],["oedipus|jocasta","👁️"],["tantalus","🍇"]].map(([p,e])=>[new RegExp("\\b("+p+")","i"),e]);
+const em=e=>(EM.find(([r])=>r.test(e.t))||[0,e.s=="Biblical"?"📖":"🏛️"])[1];
+function parse(t){const out=[];let s="Biblical",c=null;
+for(let l of t.split(/\r?\n/)){l=l.replace(/[*#]/g,"").replace(/\\&/g,"&").replace(/&#x20;/g,"").trim();if(!l)continue;
+if(/^Part 2/i.test(l)){s="Biblical";c=null;continue}if(/^Part 3/i.test(l)){s="Mythological";c=null;continue}
+const m=l.match(/^(\d+)\.\s+(\S.*)$/);
+if(m){if(+m[1]==1&&out.length)s="Mythological";c={t:m[2],s,b:"",a:"",d:0};out.push(c);continue}
+if(!c)continue;
+if(/^Allusions?:/i.test(l)){c.a=l.replace(/^Allusions?:\s*/i,"");c.d=1;continue}
+if(c.d)continue;c.b+=(c.b?" ":"")+l}
+return out.filter(e=>e.b&&e.a)}
+function load(t){E=parse(t);if(!E.length){$("msg").textContent="I couldn’t find any entries. Paste the whole guide, including lines like “1. Adam and Eve”.";return}
+raw=t;try{localStorage.setItem("ag",t)}catch(e){}start()}
+function setup(){$("nv").style.display="none";$("app").innerHTML=`<div class="box"><b>Load your study guide</b><p class="sub">Paste the full guide text below (or choose the file). It’s saved in this browser, so you only do this once.</p><textarea id="ta" placeholder="Paste here…"></textarea><div class="row"><input type="file" id="fi" accept=".txt,.md,text/plain" onchange="rf(this)"><button class="pri" onclick="load($('ta').value)">Load guide</button><button onclick="try{localStorage.setItem('ag','#builtin')}catch(e){}raw='#builtin';E=fromG();start()">Use short built-in version</button></div><p id="msg" class="sub"></p></div>`}
+function rf(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>load(r.result);r.readAsText(f)}
+function prog(){$("pb").style.width=100*Lr.size/(E.length||1)+"%";$("pt").textContent="🎯 "+Lr.size+" of "+E.length+" learned"+(Lr.size&&Lr.size==E.length?" 🏆":"")}
+function start(){$("nv").style.display="flex";go(0)}
+function go(t){for(let i=0;i<3;i++)$("t"+i).className=i==t?"on":"";[list,cards,quiz][t]();prog()}
+function pool(){return E.filter(e=>sec=="All"||(sec=="Difficult"?Df.has(E.indexOf(e)):e.s==sec))}
+function list(){$("app").innerHTML=`<div>${["All","Biblical","Mythological","Difficult"].map(s=>`<button class="chip ${sec==s?"on":""}" onclick="sec='${s}';list()">${s}</button>`).join("")}<button class="chip" onclick="setup()">Use my own guide</button></div><input class="in" id="se" placeholder="Search…" value="${q}" oninput="q=this.value;fl2()"><div id="li"></div>`;fl2()}
+function fl2(){$("li").innerHTML=pool().map(e=>[e,E.indexOf(e)]).filter(([e])=>(e.t+e.a).toLowerCase().includes(q.toLowerCase())).map(([e,i])=>`<button class="item" onclick="ent(${i})"><b>${em(e)} ${e.t}</b><span class="ok">${Df.has(i)?"⭐ ":""}${Lr.has(i)?"✅":""}</span></button>`).join("")}
+function ent(i){const e=E[i];$("app").innerHTML=`<button onclick="list()">← Back</button><div class="box"><span class="bdg">${e.s=="Biblical"?"📖 Biblical":"🏛️ Mythological"} · ${i+1}/${E.length}</span><h2 style="margin:8px 0 10px"><span style="font-size:34px">${em(e)}</span> ${e.t}</h2><p>${e.b}</p><p class="al">💡 <b>Allusions:</b> ${e.a}</p></div><div class="row"><button ${i?`onclick="ent(${i-1})"`:"disabled"}>← Prev</button><button class="${Lr.has(i)?"":"pri"}" onclick="tg(${i})">${Lr.has(i)?"✅ Learned (tap to undo)":"Mark learned"}</button><button ${i<E.length-1?`onclick="ent(${i+1})"`:"disabled"}>Next →</button></div><div class="row" style="margin-top:8px"><button onclick="td(${i})">${Df.has(i)?"⭐ Difficult (tap to undo)":"☆ Mark difficult"}</button><button onclick="chk(${i})">🧠 Quick check</button></div>`;scrollTo(0,0)}
+function cards(){deck=sh(pool().map(e=>E.indexOf(e)));fl=false;cd()}
+function cd(){if(!deck.length){$("app").innerHTML=`<div class="box"><h2>Deck finished 🎉</h2><button class="pri" onclick="cards()">Shuffle again</button></div>`;return}const e=E[deck[0]];$("app").innerHTML=`<div class="sub">${deck.length} cards left · ${sec}</div><div class="box" style="min-height:180px;cursor:pointer" onclick="fl=!fl;cd()">${fl?`<p>${e.b}</p><p class="al">💡 <b>Allusions:</b> ${e.a}</p>`:`<div style="text-align:center;font-size:56px;margin-top:20px">${em(e)}</div><h2 style="text-align:center;margin-top:6px">${e.t}</h2><p class="sub" style="text-align:center">Tap to flip</p>`}</div><div class="row"><button onclick="deck.push(deck.shift());fl=false;cd()">🔁 Again</button><button class="pri" onclick="deck.shift();fl=false;cd()">✅ Got it</button></div>`}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),sr=s=>{s=cap(s);return s.length>110?s.slice(0,107)+"…":s};
+function prs(e){const r=e.a.split(";").map(x=>x.trim()).map(x=>{const i=x.indexOf("=");return i>0?[x.slice(0,i).trim(),x.slice(i+1).trim().split(/\.\s/)[0].replace(/\.$/,"")]:null}).filter(x=>x&&x[1]);return r.length?r:[[e.t,e.a.split(/\.\s/)[0].replace(/\.$/,"")]]}
+const rx=e=>{const w=e.t.replace(/\(.*?\)/g,"").split(/[^A-Za-zÀ-ÿ’']+/).filter(x=>x.length>2&&!/^(and|the|his|her|river|fields)$/i.test(x));return w.length?new RegExp("\\b("+w.join("|")+")","gi"):null}
+function ds3(o,m,f){const d=[];for(const x of o){const y=prs(x),v=f(y);if(v!=m&&!d.includes(v))d.push(v);if(d.length==3)break}return d}
+function mk(p,z,st){const e=z||p[Math.floor(Math.random()*p.length)],o=sh(p.filter(x=>x!=e&&x.s==e.s)),pr=prs(e);let t,k=0;
+if(st==null){t=Math.random()<.35?0:1;k=Math.floor(Math.random()*pr.length)}else if(st==0)t=0;else if(st==1)t=1;else if(pr.length>1){t=1;k=1}else t=2;
+if(t==0){let g=e.b.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];const r=rx(e);if(r)g=g.replace(r,"___");return{q:"Who or what is this? “"+g+"”",a:e.t,o:sh([e.t,...o.slice(0,3).map(x=>x.t)])}}
+const [tm,mn]=pr[k];
+if(t==2){const f=Math.random()<.5,d=ds3(o,mn,y=>y[0][1])[0];return{q:"True or false: "+tm+" stands for “"+(f?mn:d)+"”.",a:f?"True":"False",o:["True","False"]}}
+const d=ds3(o,mn,y=>y[Math.floor(Math.random()*y.length)][1]);return{q:"What does “"+tm+"” stand for?",a:sr(mn),o:sh([mn,...d].map(sr))}}
+const G=`Adam and Eve|First couple in Eden eat the forbidden fruit after a serpent tempts them, cover up with fig leaves, and are thrown out.|Garden of Eden=paradise;serpent=temptation;fig leaf=hiding shame;apple=forbidden temptation;curse=punishment for disobedience
+Cain and Abel|A jealous farmer kills his brother, then is marked and made a wanderer.|mark of Cain=lasting guilt;brother’s keeper=responsibility for others
+Noah and the Flood|A righteous man builds a boat to survive a flood that wipes out a corrupt world.|dove=peace;rainbow=God’s promise;flood=destruction then renewal
+Tower of Babel|People build a tower to heaven, so God scrambles their languages and scatters them.|Babel=confusion and pride
+Abraham|Old and childless, he is promised a great nation and is ready to sacrifice his son to obey God.|Abraham=great faith;Sarah=promise fulfilled late;Hagar and Ishmael=outcasts
+Lot and his Wife|Fleeing the destruction of Sodom and Gomorrah, she looks back and turns to salt.|Sodom and Gomorrah=wickedness;pillar of salt=punished for looking back
+Isaac and Rebecca|A kind woman waters a servant’s camels and becomes Isaac’s wife.|Rebecca=kindness
+Jacob and Esau|Twins: one buys the other’s birthright for stew, tricks their father, and later dreams of a ladder to heaven.|mess of pottage=trading a lot for a quick fix;ladder=link to heaven
+Rachel and Leah|Jacob works 14 years to marry Rachel after being tricked into marrying her sister.|Rachel and Leah=sister rivalry
+Joseph|Sold into slavery by jealous brothers, he rises to power in Egypt and forgives them.|coat of many colors=favoritism;sold into Egypt=betrayal by family;Pharaoh’s dream=warning;Potiphar’s wife=false accusation
+Moses|Saved as a baby in the reeds, he frees the Israelites from Egypt and gets the Ten Commandments.|bulrushes=hidden rescue;burning bush=divine call;Passover=deliverance;Red Sea=miraculous escape;Ten Commandments=moral law;bricks without straw=impossible demands;Aaron’s rod=God’s power
+Joshua|He leads Israel into Canaan, and the walls of Jericho fall.|walls of Jericho=a barrier collapsing
+Samson|A man with great strength whose power is in his hair; Delilah cuts it.|Samson=great strength;Delilah=betrayal
+Ruth and Naomi|A young widow refuses to leave her mother-in-law and later marries Boaz.|Ruth=loyalty
+Saul|Israel’s first king grows jealous of David and loses God’s favor.|Saul=jealousy and corrupt leadership
+David|A shepherd boy beats a giant, becomes king, and later wrongs Bathsheba.|David and Goliath=underdog victory;Goliath=a giant obstacle;Jonathan=loyal friendship;Bathsheba=abuse of power;Absalom=rebellious son
+Solomon|A king asks for wisdom and settles a baby dispute by threatening to split the child.|Solomon=wisdom
+Ahab and Jezebel|A wicked king and queen who worship Baal and steal a man’s vineyard.|Jezebel=wicked manipulation
+Elijah|A prophet who beats Baal’s priests and rides a whirlwind to heaven.|Elijah=bold prophet
+Job|A good man loses everything but keeps his faith.|patience of Job=enduring suffering
+Jonah|He runs from God’s order, gets swallowed by a great fish, then obeys.|Jonah=running from duty;belly of the whale=hard ordeal
+Isaiah|A prophet whose lips are cleansed with a hot coal; he warns of judgment and promises hope.|Isaiah=prophecy and hope
+Jeremiah|A prophet who warns of Jerusalem’s fall and is ignored.|jeremiad=long complaint
+Daniel|He reads a mysterious message for a king and survives a night with lions.|writing on the wall=coming doom;lion’s den=dangerous situation
+John the Baptist|He prepares the way for Jesus and is beheaded after Salome dances for Herod.|Salome=dangerous manipulation;Herod=corrupt ruler
+Nativity|Jesus is born in Bethlehem while shepherds and wise men visit.|Bethlehem=humble beginning;wise men=reverence
+Marriage in Cana|At a wedding, Jesus turns water into wine.|water into wine=miraculous change
+Beatitudes|In the Sermon on the Mount, Jesus blesses the humble and merciful.|Beatitudes=blessings of humility;Sermon on the Mount=moral teaching
+Walking on Water|Jesus walks on a stormy lake, and Peter sinks when he doubts.|walking on water=impossible feat;Peter sinking=faith fading into doubt
+Miracles|Jesus heals the sick, calms storms, and raises the dead.|miracle=amazing event
+Mary, Martha, Lazarus, and Bethany|One sister works while the other listens to Jesus, then Jesus raises their brother.|Martha=busy practical service;Mary=quiet devotion;Lazarus=return from death
+Prodigal Son|A son wastes his inheritance, comes home broke, and his father welcomes him.|prodigal son=wasteful person who returns
+Feeding of the 5,000|Jesus feeds a huge crowd with five loaves and two fish.|loaves and fishes=more from little
+Whited Sepulcher|Jesus calls hypocrites whitewashed tombs: clean outside, dead inside.|whited sepulcher=hypocrisy
+Parable of the Talents|Two servants invest their master’s money, but one buries his.|burying your talents=wasting your gifts
+Good Samaritan|A stranger helps a beaten man after others walk by.|Good Samaritan=kind stranger
+Judas|A disciple betrays Jesus with a kiss for thirty pieces of silver.|Judas=traitor;kiss=betrayal disguised as friendship;thirty pieces of silver=payment for betrayal
+Last Supper|Jesus shares bread and wine with his disciples the night before his arrest.|bread and wine=sacrifice and remembrance
+Garden of Gethsemane|Jesus prays in anguish before his arrest.|Gethsemane=a time of deep struggle
+Pontius Pilate|The Roman governor condemns Jesus, then washes his hands to avoid blame.|washing hands=refusing responsibility;What is truth?=doubt about truth
+Barabbas|A crowd frees a criminal instead of Jesus.|Barabbas=guilty one freed instead of innocent
+Calvary|Jesus is crucified at Golgotha.|Calvary=great suffering;Golgotha=place of death
+Joseph of Arimathea|A secret follower who buries Jesus in his own tomb.|Joseph of Arimathea=quiet courage
+Mary Magdalene|She finds the empty tomb and is first to see Jesus alive.|Mary Magdalene=faithful witness
+Road to Emmaus|Two disciples don’t recognize Jesus until he breaks bread.|Emmaus=sudden recognition
+Doubting Thomas|A disciple won’t believe Jesus is alive until he touches the wounds.|Doubting Thomas=skeptic
+Peter|Jesus’s impulsive disciple denies him three times.|Peter=faith with weakness;rock=firm foundation
+Pentecost|Flames and a rushing wind let the disciples speak in many languages.|Pentecost=spiritual inspiration
+Stephen|The first Christian martyr is stoned and forgives his killers.|Stephen=martyr
+Saul / Paul|A persecutor of Christians is blinded on the road to Damascus and becomes Paul.|road to Damascus=sudden change of heart
+#M
+Acheron River|Underworld river of sorrow that the dead cross.|Acheron=river of death and sorrow
+Achilles|Greek warrior at Troy, killed by an arrow to his one weak spot.|Achilles’ heel=one fatal weakness
+Actaeon|A hunter sees Artemis bathing and is turned into a stag, then killed by his own dogs.|Actaeon=hunter becoming the hunted
+Aegeus|Athenian king who leaps into the sea when he sees black sails on his son’s ship.|Aegeus=tragic misunderstanding
+Aegisthus|Lover of Clytemnestra who helps murder Agamemnon.|Aegisthus=treacherous lover
+Aeneas|Trojan hero who escapes Troy and sets out to found Rome.|Aeneas=duty over desire
+Agamemnon|Greek king who leads the Trojan War and is murdered by his wife.|Agamemnon=prideful leader
+Ajax|Greek warrior who goes mad with rage after losing Achilles’s armor.|Ajax=wounded pride
+Amazons|A tribe of fierce warrior women.|Amazons=powerful warrior women
+Andromache|Hector’s wife, who loses her family when Troy falls.|Andromache=wartime grief
+Andromeda|A princess chained to a rock as a sacrifice and saved by Perseus.|Andromeda=rescued victim
+Aphrodite (Venus)|Goddess of love and beauty.|Aphrodite=love and beauty
+Antigone|She defies the king to bury her brother.|Antigone=conscience over law
+Apollo (Phoebus)|God of the sun, music, and prophecy.|Apollo=art, light, and prophecy
+Arachne|A weaver who challenges Athena and is turned into a spider.|Arachne=pride in one’s skill
+Ares (Mars)|God of war.|Ares=violent war
+Argonauts|Jason’s crew, who sail for the Golden Fleece.|Argonauts=heroic quest team
+Argus|A giant with a hundred eyes who never stops watching.|Argus=constant watchfulness
+Ariadne|She gives Theseus a thread to escape the Labyrinth.|Ariadne’s thread=a guide through a maze
+Artemis (Diana)|Goddess of the hunt and the moon.|Artemis=independence and the hunt
+Atalanta|A fast runner who loses a race when she stops for golden apples.|Atalanta=distraction
+Atlantis|A great island civilization that sinks into the sea.|Atlantis=lost utopia
+Atlas|A Titan forced to hold up the sky.|Atlas=carrying a huge burden
+Atropos|The Fate who cuts the thread of life.|Atropos=death and fate
+Aurora|Roman goddess of the dawn.|Aurora=new beginnings
+Bellerophon|Rides Pegasus to kill the Chimaera, then falls trying to reach Olympus.|Bellerophon=pride before a fall
+Callisto|A nymph turned into a bear and placed in the stars.|Callisto=unjust punishment
+Calypso|A nymph who keeps Odysseus on her island for years.|Calypso=tempting captivity
+Cassandra|A prophetess cursed so that no one believes her.|Cassandra=ignored warnings
+Castor and Pollux|Twin brothers turned into the constellation Gemini.|Castor and Pollux=loyal twins
+Centaurs|Half-man, half-horse creatures.|Centaurs=reason versus instinct
+Cerberus|Three-headed dog guarding the Underworld.|Cerberus=fierce guard
+Charon|Ferryman who carries the dead across the river.|Charon=guide to death
+Charybdis|A deadly whirlpool across from Scylla.|Charybdis=a deadly danger
+Chimaera|Fire-breathing monster of lion, goat, and snake.|Chimaera=impossible fantasy
+Circe|A sorceress who turns men into pigs.|Circe=dangerous enchantress
+Clytemnestra|Kills her husband in revenge for their daughter’s sacrifice.|Clytemnestra=vengeful wife
+Creon|Stubborn king of Thebes who punishes Antigone.|Creon=stubborn ruler
+Cyclops|A one-eyed giant; Polyphemus traps Odysseus.|Cyclops=brute strength
+Daedalus|Builds the Labyrinth and wax wings for his son.|Daedalus=clever inventor
+Danae|Locked in a tower, she still has a son by Zeus (who came as golden rain).|Danae=fate can’t be escaped
+Danaids|Daughters condemned to carry water in leaky jars forever.|Danaids=pointless endless work
+Daphne|Turned into a laurel tree to escape Apollo.|Daphne=escape from pursuit
+Delphi|Site of Apollo’s oracle.|Delphi=prophecy
+Demeter (Ceres)|Goddess of harvest whose grief over her daughter causes winter.|Demeter=harvest and seasons
+Dido|Queen of Carthage who dies when Aeneas leaves her.|Dido=abandoned lover
+Dionysus (Bacchus)|God of wine and wild celebration.|Dionysus=wine and revelry
+Echo|A nymph who can only repeat others’ words.|Echo=repeating, unanswered love
+Electra|Urges her brother to avenge their father Agamemnon.|Electra=family revenge
+Elysian Fields|Paradise for heroes after death.|Elysian Fields=paradise
+Eros (Cupid)|God of love who shoots arrows.|Eros=romantic love
+Eteocles|Refuses to share the throne and kills his brother.|Eteocles=sibling rivalry
+Europa|Carried off by Zeus disguised as a bull.|Europa=abduction and the name Europe
+Eurydice|Orpheus’s wife, lost when he looks back.|Eurydice=lost love
+Furies|Goddesses who punish crimes, especially murder in the family.|Furies=guilt and vengeance
+Galatea|A statue brought to life for Pygmalion.|Galatea=ideal creation
+Gorgons|Snake-haired sisters whose gaze turns people to stone.|Gorgons=terrifying monsters
+Graces (3)|Three goddesses of beauty and charm.|Graces=charm and beauty
+Hades (Pluto)|God of the Underworld.|Hades=death and the Underworld
+Harpies|Winged monsters that snatch food.|Harpies=greedy tormentors
+Hecate|Goddess of magic and crossroads.|Hecate=witchcraft and hard choices
+Hector|Trojan prince and top warrior, killed by Achilles.|Hector=brave defender
+Hecuba|Queen of Troy who loses her children and city.|Hecuba=a grieving mother
+Helen|The most beautiful woman, whose abduction starts the Trojan War.|Helen=beauty that causes war
+Hephaestus (Vulcan)|The craftsman god of fire and the forge.|Hephaestus=craftsmanship and fire
+Hercules|A strong hero who completes twelve labors.|Herculean task=very hard challenge
+Hermes (Mercury)|Fast messenger god.|Hermes=speed and messages
+Hestia (Vesta)|Goddess of the hearth.|Hestia=home and family
+Hyacinth|A youth killed by a discus and turned into a flower by Apollo.|Hyacinth=tragic young death
+Hydra|Many-headed snake that grows two heads for each one cut off.|Hydra=problem that multiplies
+Icarus|Flies too close to the sun with wax wings and falls.|Icarus=overconfident ambition
+Iphigenia|Agamemnon’s daughter, sacrificed so the ships can sail.|Iphigenia=innocent sacrifice
+Iris|Rainbow goddess and messenger.|Iris=rainbow messenger
+Ixion|Tied to a burning wheel forever for betraying Zeus.|Ixion=eternal punishment
+Janus|Two-faced god of doors and beginnings.|Janus=beginnings and two faces
+Jason|Leads the Argonauts to get the Golden Fleece, helped by Medea.|Jason=hero on a quest
+Jocasta|Oedipus’s mother and wife.|Jocasta=tragic ignorance
+Laocoon|Priest who warns against the wooden horse and is killed by sea snakes.|Laocoon=ignored warning
+Leda|A queen visited by Zeus as a swan; mother of Helen.|Leda=disguised seduction
+Lethe River|Underworld river of forgetting.|Lethe=forgetfulness
+Medea|A sorceress who takes terrible revenge on Jason.|Medea=revenge gone too far
+Medusa|Snake-haired Gorgon beheaded by Perseus.|Medusa=paralyzing fear
+Menelaus|Spartan king whose wife is taken to Troy.|Menelaus=wronged husband
+Mentor|Odysseus’s wise friend who advises his son.|mentor=trusted guide
+Midas|A king whose touch turns everything into gold.|Midas touch=getting rich, at a cost
+Minos|Cretan king who keeps the Minotaur.|Minos=harsh ruler
+Minotaur|Half-man, half-bull monster in the Labyrinth.|Minotaur=monster in a maze
+Morpheus|God of dreams.|Morpheus=dreams
+Muses (9)|Goddesses who inspire the arts.|muse=source of inspiration
+Narcissus|Falls in love with his own reflection.|narcissism=self-obsession
+Nausicaa|A princess who helps shipwrecked Odysseus.|Nausicaa=kindness to strangers
+Nemesis|Goddess of revenge.|nemesis=enemy or downfall
+Niobe|A boastful mother whose children are killed; she weeps until she turns to stone.|Niobe=grieving pride
+Odysseus (Ulysses)|Clever hero who takes ten years to get home from Troy.|Odysseus=cleverness and a long journey
+Oedipus|Unknowingly kills his father and marries his mother.|Oedipus=fate and a terrible truth
+Olympus|Mountain home of the gods.|Olympus=home of the gods
+Orestes|Kills his mother to avenge his father and is hunted by the Furies.|Orestes=revenge and guilt
+Orion|A giant hunter placed in the stars.|Orion=hunter in the sky
+Orpheus|A musician who loses his wife by looking back.|Orpheus=power of music and loss
+Pallas Athena (Minerva)|Goddess of wisdom and strategy.|Athena=wisdom
+Pan|Goat-legged god of the wild.|Pan=wildness and panic
+Pandora|Opens a jar that releases evils, leaving only hope.|Pandora’s box=something that unleashes trouble
+Paris|Trojan prince who picks Aphrodite and takes Helen.|Paris=a choice that starts a war
+Parnassus|Mountain of Apollo and the Muses.|Parnassus=poetry and the arts
+Pegasus|A winged horse.|Pegasus=soaring imagination
+Penelope|Waits twenty years for her husband and unravels her weaving to stall suitors.|Penelope=faithful wife
+Persephone|Taken to the Underworld, so she spends part of each year there.|Persephone=changing seasons
+Perseus|Hero who beheads Medusa.|Perseus=clever hero
+Polyneices|Killed fighting his brother; his sister buries him against orders.|Polyneices=sibling conflict
+Poseidon (Neptune)|God of the sea.|Poseidon=power of the sea
+Priam|Old king of Troy who begs Achilles for his son’s body.|Priam=a grieving father
+Prometheus|Steals fire for humans and is punished.|Prometheus=defying authority to help people
+Proteus|A sea god who changes shape.|protean=always changing
+Psyche|A mortal who loses Eros by looking at him, then wins him back.|Psyche=the soul
+Pygmalion|A sculptor who falls in love with his statue.|Pygmalion=creator in love with his work
+Pyramus|Kills himself believing Thisbe is dead.|Pyramus=doomed love
+Scylla|Six-headed monster across from Charybdis.|between Scylla and Charybdis=two bad choices
+Sirens|Singers who lure sailors to wreck.|Sirens=tempting danger
+Sisyphus|Forced to push a boulder uphill forever.|Sisyphean task=endless pointless work
+Sphinx|A monster who kills people who miss her riddle.|Sphinx=riddle
+Stentor|A herald with a booming voice.|stentorian=very loud
+Styx River|River of the Underworld; gods swear oaths by it.|Styx=boundary of death and sacred oaths
+Tantalus|Stuck with food and water just out of reach.|tantalize=tease with something out of reach
+Telemachus|Odysseus’s son, who goes searching for him.|Telemachus=coming of age
+Theseus|Kills the Minotaur in the Labyrinth.|Theseus=hero who beats the maze
+Thetis|A sea nymph, mother of Achilles.|Thetis=protective mother
+Thisbe|Kills herself when she finds Pyramus dead.|Thisbe=doomed love
+Tiresias|Blind prophet of Thebes.|Tiresias=blind but wise
+Triton|Sea god with a conch shell.|Triton=herald of the sea
+Zeus|King of the gods and lord of thunder.|Zeus=supreme power`;
+function fromG(){const o=[];let s="Biblical";for(const l of G.split("\n")){if(l=="#M"){s="Mythological";continue}const [t,b,a]=l.split("|");o.push({t,s,b,a:a.replace(/=/g," = ").replace(/;/g,"; ")})}return o}
+let ck={i:0,n:0,c:0};
+function chk(i){ck={i,n:0,c:0};cq()}
+function cq(){const e=E[ck.i];cur=mk(E.filter(x=>x.s==e.s),e,ck.n);$("app").innerHTML=`<div class="box"><div class="sub">🧠 Quick check · question ${ck.n+1} of 3 · just for practice</div><b>${cur.q}</b>${cur.o.map((x,k)=>`<button class="opt" onclick="ca(${k})">${x}</button>`).join("")}<div id="fb"></div></div>`;scrollTo(0,0)}
+function ca(k){const bs=document.querySelectorAll(".opt");bs.forEach((b,j)=>{b.disabled=true;if(cur.o[j]==cur.a)b.className="opt good"});const r=cur.o[k]==cur.a;if(!r)bs[k].className="opt bad";ck.c+=r;ck.n++;$("fb").innerHTML=`${r?"✅ Correct!":"❌ Not quite."} <button class="pri" onclick="cn()">${ck.n<3?"Next →":"See result"}</button>`}
+function cn(){if(ck.n<3)return cq();const e=ck.i;$("app").innerHTML=`<div class="box"><h2>${ck.c==3?"🎉 3/3":ck.c+"/3"}</h2><p>${ck.c==3?"Perfect.":"Want another look? Mark it difficult and it shows up first in Quiz."}</p><div class="row"><button class="pri" onclick="tg(${e})">✅ Mark learned</button><button onclick="td(${e})">⭐ Mark difficult</button><button onclick="ent(${e})">📖 Reread</button></div></div>`}
+function tg(i){Lr.has(i)?Lr.delete(i):Lr.add(i);sv();prog();ent(i)}
+function td(i){Df.has(i)?Df.delete(i):Df.add(i);sv();ent(i)}
+let Sc=0,St=0;
+function quiz(){Sc=0;St=0;dq=sh(pool().filter(e=>Df.has(E.indexOf(e))));nq()}
+function nq(){const p=pool();if(!p.length){$("app").innerHTML="<div class='box'>Nothing here yet. Mark some entries as difficult first. ⭐</div>";return}const dd=p.filter(e=>Df.has(E.indexOf(e))),z=dq.shift()||(dd.length&&Math.random()<.4?dd[Math.floor(Math.random()*dd.length)]:p[Math.floor(Math.random()*p.length)]);cur=mk(E,z);$("app").innerHTML=`<div>${["All","Biblical","Mythological","Difficult"].map(s=>`<button class="chip ${sec==s?"on":""}" onclick="sec='${s}';quiz()">${s}</button>`).join("")}</div><div class="sub">⭐ Score ${Sc} · 🔥 Streak ${St}</div><div class="box"><b>${cur.q}</b>${cur.o.map((x,k)=>`<button class="opt" onclick="pk(${k})">${x}</button>`).join("")}<div id="fb"></div></div>`}
+function pk(k){const bs=document.querySelectorAll(".opt");bs.forEach((b,j)=>{b.disabled=true;if(cur.o[j]==cur.a)b.className="opt good"});const r=cur.o[k]==cur.a;if(!r)bs[k].className="opt bad";Sc+=r;St=r?St+1:0;$("fb").innerHTML=`${r?["✅ Correct!","🎉 Nailed it!","🔥 Yes!"][Math.floor(Math.random()*3)]:"❌ Not quite. The right answer is highlighted."} <button class="pri" onclick="nq()">Next →</button>`}
+function ld(){try{Lr=new Set(JSON.parse(localStorage.getItem("al:"+U)||"[]"));Df=new Set(JSON.parse(localStorage.getItem("ad:"+U)||"[]"))}catch(e){Lr=new Set;Df=new Set}}
+function boot(){ld();$("wh").innerHTML=U?`👤 ${U} · <a href="#" style="color:#fff" onclick="who();return false">switch person</a>`:"";if(!U)return who();E=raw=="#builtin"?fromG():raw?parse(raw):[];E.length?start():setup()}
+function who(){$("nv").style.display="none";let us=[];try{us=JSON.parse(localStorage.getItem("aus")||"[]")}catch(e){}$("app").innerHTML=`<div class="box"><h2>👤 Who’s studying?</h2>${us.map(u=>`<button class="opt" data-u="${u}" onclick="su(this.dataset.u)">${u}</button>`).join("")}<input class="in" id="nm" placeholder="Type your name…"><button class="pri opt" onclick="su($('nm').value)">Start</button></div>`}
+function su(n){n=(n||"").replace(/[<>&"]/g,"").trim();if(!n)return;U=n;try{let us=JSON.parse(localStorage.getItem("aus")||"[]");if(!us.includes(n))us.push(n);localStorage.setItem("aus",JSON.stringify(us));localStorage.setItem("au",n)}catch(e){}boot()}
+boot();
+</script></body></html>
